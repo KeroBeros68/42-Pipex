@@ -77,41 +77,48 @@ CURRENT_BONUS := 0
 all: $(NAME) bonus
 
 $(NAME): libft $(OBJS) 
-	printf "$(CYAN)Création du programme $(NAME)...$(RESET) "
+	$(ECHO) "$(CYAN)Création du programme $(NAME)...$(RESET) "
 	if cc -o $@ $(OBJS) $(LIBFT) 2>/dev/null; then \
-		echo "$(GREEN)✓$(RESET)"; \
+		$(ECHO) "$(GREEN)✓$(RESET)"; \
 	else \
-		echo "$(RED)✗$(RESET)"; \
+		$(ECHO) "$(RED)✗$(RESET)"; \
 		cc -o $@ $(OBJS); \
 	fi
 
 $(OBJ_DIR)/bonus_%.o: %.c $(INCLUDES) | $(OBJ_DIR)
 	$(eval CURRENT_BONUS=$(shell echo $$(($(CURRENT_BONUS)+1))))
-	printf "$(CYAN)[bonus %2d/%2d]$(RESET) %-30s " $(CURRENT_BONUS) $(TOTAL_BONUS) $(notdir $<)
+	$(ECHO) "$(CYAN)[bonus %2d/%2d]$(RESET) %-30s " $(CURRENT_BONUS) $(TOTAL_BONUS) $(notdir $<)
 	if $(CC) $(CFLAGS) -c $< -o $@ 2>/dev/null; then \
-		echo "$(GREEN)✓$(RESET)"; \
+		$(ECHO) "$(GREEN)✓$(RESET)"; \
 	else \
-		echo "$(RED)✗$(RESET)"; \
+		$(ECHO) "$(RED)✗$(RESET)"; \
 		$(CC) $(CFLAGS) -c $< -o $@; \
 	fi
 
 $(OBJ_DIR)/%.o: %.c $(INCLUDES) | $(OBJ_DIR)
 	$(eval CURRENT=$(shell echo $$(($(CURRENT)+1))))
-	printf "$(CYAN)[%2d/%2d]$(RESET) %-30s " $(CURRENT) $(TOTAL) $(notdir $<)
+	$(ECHO) "$(CYAN)[%2d/%2d]$(RESET) %-30s " $(CURRENT) $(TOTAL) $(notdir $<)
 	if $(CC) $(CFLAGS) -c $< -o $@ 2>/dev/null; then \
-		echo "$(GREEN)✓$(RESET)"; \
+		$(ECHO) "$(GREEN)✓$(RESET)"; \
 	else \
-		echo "$(RED)✗$(RESET)"; \
+		$(ECHO) "$(RED)✗$(RESET)"; \
 		$(CC) $(CFLAGS) -c $< -o $@; \
 	fi
 
 $(OBJ_DIR): 
-	printf "$(CYAN)Création du répertoire $(OBJ_DIR)...$(RESET) "
+	$(ECHO) "$(CYAN)Création du répertoire $(OBJ_DIR)...$(RESET) "
 	if mkdir -p $(OBJ_DIR) 2>/dev/null; then \
-		echo "$(GREEN)✓$(RESET)"; \
+		$(ECHO) "$(GREEN)✓$(RESET)"; \
 	else \
-		echo "$(RED)✗$(RESET)"; \
+		$(ECHO) "$(RED)✗$(RESET)"; \
 		mkdir -p $(OBJ_DIR); \
+	fi
+
+libft:
+	if [ -d "42-libft" ]; then \
+		cd 42-libft && make; \
+	else \
+		git clone $(GIT_LIBFT)  && cd 42-libft && make; \
 	fi
 
 
@@ -121,35 +128,35 @@ re: fclean install
 # ###		CLEAN RULES 		### #
 
 clean: cleanLibft
-	printf "$(CYAN)Suppression de $(OBJ_DIR)...$(RESET) "
+	$(ECHO) "$(CYAN)Suppression de $(OBJ_DIR)...$(RESET) "
 	if [ -d "$(OBJ_DIR)" ]; then \
 		rm -rf $(OBJ_DIR) && \
-		echo "$(GREEN)✓ Fichiers objets supprimés$(RESET)"; \
+		$(ECHO) "$(GREEN)✓ Fichiers objets supprimés$(RESET)"; \
 	else \
-		echo "$(YELLOW)⚠ Rien à nettoyer$(RESET)"; \
+		$(ECHO) "$(YELLOW)⚠ Rien à nettoyer$(RESET)"; \
 	fi
 
 cleanLibft:
-	printf "$(CYAN)Suppression de 42-libft...$(RESET) "
+	$(ECHO) "$(CYAN)Suppression de 42-libft...$(RESET) "
 	if [ -d "42-libft" ]; then \
 		rm -rf 42-libft && \
-		echo "$(GREEN)✓ Dossier 42-libft supprimés$(RESET)"; \
+		$(ECHO) "$(GREEN)✓ Dossier 42-libft supprimés$(RESET)"; \
 	else \
-		echo "$(YELLOW)⚠ Rien à nettoyer$(RESET)"; \
+		$(ECHO) "$(YELLOW)⚠ Rien à nettoyer$(RESET)"; \
 	fi
 
 fclean: clean
 	printf "$(CYAN)Suppression de $(NAME)...$(RESET) "
 	if rm $(NAME) 2>/dev/null; then \
-		echo "$(GREEN)✓$(RESET)"; \
+		$(ECHO) "$(GREEN)✓$(RESET)"; \
 	else \
-		echo "$(YELLOW)⚠ Déjà supprimée$(RESET)"; \
+		$(ECHO) "$(YELLOW)⚠ Déjà supprimée$(RESET)"; \
 	fi
 	printf "$(CYAN)Suppression de $(NAME_BONUS)...$(RESET) "
 	if rm $(NAME_BONUS) 2>/dev/null; then \
-		echo "$(GREEN)✓$(RESET)"; \
+		$(ECHO) "$(GREEN)✓$(RESET)"; \
 	else \
-		echo "$(YELLOW)⚠ Déjà supprimée$(RESET)"; \
+		$(ECHO) "$(YELLOW)⚠ Déjà supprimée$(RESET)"; \
 	fi
 
 
